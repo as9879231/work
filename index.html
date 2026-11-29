@@ -41,6 +41,7 @@
     <div class="views" id="views">
       <button data-v="table" class="on">☰ 表格</button>
       <button data-v="kanban">▦ 看板</button>
+      <button data-v="cal">📅 行事曆</button>
       <button data-v="stats">◔ 分析</button>
     </div>
     <div class="search-box"><input class="search" id="q" placeholder="搜尋公司、職位、備註、面試…"><button type="button" class="q-clr" id="qClr" title="清除搜尋" hidden>✕</button></div>
@@ -93,13 +94,17 @@
     <div class="kanban" id="kanban"></div>
   </section>
 
+  <section id="vCal" hidden>
+    <div class="calendar" id="calendar"></div>
+  </section>
+
   <section id="vStats" hidden>
     <div class="an-bar"><label class="tgl"><input type="checkbox" class="cb" id="anF">分析也套用篩選（公司、管道、地點、日期）</label><span class="sub" id="anNote"></span></div>
     <div class="an-grid" id="analytics"></div>
   </section>
 
   <p class="hint">
-    上方的數字卡永遠算全部紀錄；篩選只會套用到表格和看板（分析頁可以另外打開）。篩選和搜尋會記住，下次打開還在。<br>
+    上方的數字卡永遠算全部紀錄；篩選只會套用到表格、看板和行事曆（分析頁可以另外打開）。行事曆會連已結束的紀錄一起顯示，方便回頭看以前的面試。篩選和搜尋會記住，下次打開還在。<br>
     資料只存在這個瀏覽器裡，記得定期按「備份到 Excel」。需要時可以用「從備份還原」，還原前會先列出備份檔和網頁上的資料有哪些不同，確認後才會把紀錄整份換回備份檔的內容。
   </p>
 </div>
@@ -209,6 +214,7 @@
 <nav class="tabbar" id="tabbar">
   <button type="button" data-v="table">☰<span>清單</span></button>
   <button type="button" data-v="kanban">▦<span>看板</span></button>
+  <button type="button" data-v="cal">📅<span>行事曆</span></button>
   <button type="button" data-v="stats">◔<span>分析</span></button>
   <button type="button" id="moreBtn">⋯<span>更多</span></button>
 </nav>
@@ -239,6 +245,7 @@ window.addEventListener('unhandledrejection',e=>showErr(String(e.reason&&e.reaso
 <script src="io.js"></script>
 <script src="views.js"></script>
 <script src="board.js"></script>
+<script src="cal.js"></script>
 <script src="ui.js"></script>
 </body>
 </html>

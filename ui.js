@@ -316,6 +316,7 @@ $('#mdlg').querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{
     ics:()=>downloadICS(upcomingPairs(0),`面試行事曆_${todayStr()}.ics`)})[b.dataset.act]();
 });
 view=localStorage.getItem(KEY+'-view')||'table';
+if(!['table','kanban','cal','stats'].includes(view))view='table';
 
 /* ---------- Import / export / backup ---------- */
 $('#exportBtn').onclick=()=>{if(exportRows(data)){toast('已備份到 Excel，記得把檔案存在安全的地方');renderBackup()}};

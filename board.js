@@ -118,12 +118,13 @@ function render(){
   // a selection must never include records the current filters hide, or a bulk delete could hit rows you can't see
   if(view==='table'){const keep=new Set(rows.map(d=>d.id));[...selected].forEach(id=>{if(!keep.has(id))selected.delete(id)})}
   const res=$('#fRes');res.hidden=!panelN()||(view==='stats'&&!anFiltered);
-  res.textContent=view==='stats'?`篩選後 ${anRows.length} 筆`:`篩選後 ${rows.length} 筆${hiddenClosed?`（另有 ${hiddenClosed} 筆已結束）`:''}`;
+  res.textContent=view==='stats'?`篩選後 ${anRows.length} 筆`:view==='cal'?`篩選後 ${data.filter(calPass).length} 筆`:`篩選後 ${rows.length} 筆${hiddenClosed?`（另有 ${hiddenClosed} 筆已結束）`:''}`;
   document.body.classList.toggle('v-stats',view==='stats');
+  document.body.classList.toggle('v-cal',view==='cal');
   document.body.classList.toggle('an-f',anFiltered);
   $('#anF').checked=anFiltered;
   $('#anNote').textContent=!anFiltered?'目前分析全部紀錄。':panelN()?`目前分析 ${anRows.length} / ${data.length} 筆。`:'還沒選任何篩選條件，所以等於全部紀錄。';
-  $('#vTable').hidden=view!=='table';$('#vKanban').hidden=view!=='kanban';$('#vStats').hidden=view!=='stats';
+  $('#vTable').hidden=view!=='table';$('#vKanban').hidden=view!=='kanban';$('#vCal').hidden=view!=='cal';$('#vStats').hidden=view!=='stats';
   document.querySelectorAll('#views button,#tabbar [data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
-  if(view==='table')renderTable(rows);else if(view==='kanban')renderKanban(rows);else renderAnalytics(anRows);
+  if(view==='table')renderTable(rows);else if(view==='kanban')renderKanban(rows);else if(view==='cal')renderCal();else renderAnalytics(anRows);
 }

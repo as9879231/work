@@ -50,7 +50,8 @@ function renderFilters(){
   if(F.cat&&!SHOW_CAT)F.cat='';
   // each menu counts what its options would show, given every OTHER active condition
   // (the other menus, status card, source, search, and the hidden closed records)
-  const inView=view==='stats'?()=>true:d=>otherPass(d)&&!(hidesClosed(false)&&CLOSED.includes(st(d.status).k));
+  // the calendar ignores the status cards and shows finished records too, so its counts do the same
+  const inView=view==='stats'?()=>true:view==='cal'?d=>calOther(d):d=>otherPass(d)&&!(hidesClosed(false)&&CLOSED.includes(st(d.status).k));
   const tally=(k,keysOf)=>{const m=new Map();let total=0;
     data.forEach(d=>{if(!inView(d)||!passPanel(d,k))return;total++;keysOf(d).forEach(v=>m.set(v,(m.get(v)||0)+1))});
     m.total=total;return m};
