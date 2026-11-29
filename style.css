@@ -323,7 +323,18 @@ form .grid>label,.bd-body>label{min-width:0}
 .rd-foot{margin:4px 0 0;font-size:12px;color:var(--muted)}
 #rOk.danger-btn{background:var(--tomato);border-color:var(--tomato)}
 
+/* no double-tap zoom on phones and tablets (quick taps on buttons kept zooming the page);
+   two-finger pinch zoom still works */
+html,body,button,a,label,input,select,textarea,.cd{touch-action:manipulation}
+
 /* calendar: the status cards and alerts don't apply here, so they step aside like on 分析 */
+/* sideways swipes on the grid change month, so the browser shouldn't treat them as page panning */
+.cal-grid{touch-action:pan-y}
+.cal-grid.sl-next{animation:calNext .22s ease-out}
+.cal-grid.sl-prev{animation:calPrev .22s ease-out}
+@keyframes calNext{from{opacity:.3;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes calPrev{from{opacity:.3;transform:translateX(-28px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.cal-grid.sl-next,.cal-grid.sl-prev{animation:none}}
 body.v-cal #stats,body.v-cal #bar,body.v-cal #upcoming{display:none}
 body.v-cal .toolbar{margin-top:22px}
 .calendar{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px;align-items:start}

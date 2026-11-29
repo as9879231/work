@@ -29,6 +29,29 @@ function calGo(day){
   if(t.getFullYear()!==calMonth.getFullYear()||t.getMonth()!==calMonth.getMonth())calMonth=new Date(t.getFullYear(),t.getMonth(),1);
   renderCal();
 }
+// one month back (-1) or forward (+1); the picked day moves along, clipped to the month's length
+function calShift(s){
+  const y=calMonth.getFullYear(), m=calMonth.getMonth(), sd=parseDay(calDay)||new Date();
+  calMonth=new Date(y,m+s,1);
+  const last=new Date(y,m+s+1,0).getDate();
+  calDay=ymd(new Date(y,m+s,Math.min(sd.getDate(),last)));
+  renderCal();
+  const g=$('#calendar .cal-grid');if(g)g.classList.add(s>0?'sl-next':'sl-prev');
+}
+/* swipe the month grid sideways to change month (phones and tablets) */
+let calSwipedAt=0, calTouch=null;
+$('#calendar').addEventListener('touchstart',e=>{
+  calTouch=e.touches.length===1&&e.target.closest('.cal-grid')?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null;
+},{passive:true});
+$('#calendar').addEventListener('touchend',e=>{
+  if(!calTouch)return;
+  const t=e.changedTouches[0], dx=t.clientX-calTouch.x, dy=t.clientY-calTouch.y;calTouch=null;
+  // a clear sideways move; mostly-vertical drags are left to scroll the page
+  if(Math.abs(dx)<50||Math.abs(dx)<Math.abs(dy)*1.5)return;
+  calSwipedAt=Date.now();
+  calShift(dx<0?1:-1);
+},{passive:true});
+$('#calendar').addEventListener('touchcancel',()=>{calTouch=null});
 function calItemHTML(e){
   const d=e.d, iv=e.iv;
   const when=e.kind==='iv'?(e.time||'時間未定'):'待辦';
@@ -81,14 +104,10 @@ function renderCal(){
       <button type="button" class="ca-ics" id="calIcs">📅 把接下來的面試加入手機／電腦行事曆</button>
     </div>`;
   const box=$('#calendar');
-  box.querySelectorAll('[data-cal]').forEach(b=>b.onclick=()=>{
-    const s=+b.dataset.cal;
-    if(!s){calMonth=null;calDay=today}else{calMonth=new Date(y,m+s,1);
-      // keep the picked day inside the month on screen, so the list underneath matches it
-      const last=new Date(y,m+s+1,0).getDate();calDay=ymd(new Date(y,m+s,Math.min(sd.getDate(),last)))}
-    renderCal();
-  });
+  box.querySelectorAll('[data-cal]').forEach(b=>b.onclick=()=>{const s=+b.dataset.cal;s?calShift(s):(calMonth=null,calDay=today,renderCal())});
   box.querySelectorAll('.cd,.ca-jump').forEach(c=>c.onclick=e=>{
+    // the tap that ends a swipe lands on the newly drawn month; it shouldn't also pick a day there
+    if(Date.now()-calSwipedAt<450)return;
     // with a mouse, a name inside the day opens that record straight away; on a phone the names are just dots
     const hit=e.target.closest('.ce[data-open]');
     if(hit&&!PHONE.matches){openView(hit.dataset.open);return}
