@@ -27,9 +27,13 @@
 
   /* 工具列 */
   .bar{display:flex;gap:10px;align-items:center;margin:28px 0 18px;flex-wrap:wrap}
-  .search{flex:1;min-width:220px;display:flex;align-items:center;gap:10px;background:var(--card);
-    border:1.5px solid var(--ink);border-radius:999px;padding:11px 18px;box-shadow:3px 3px 0 var(--ink)}
-  .search input{border:0;outline:0;background:transparent;font:inherit;font-size:16px;width:100%;color:var(--ink)}
+  label.search{flex:1;min-width:220px;display:flex;flex-direction:row;align-items:center;gap:10px;background:var(--card);
+    border:1.5px solid var(--ink);border-radius:999px;padding:11px 18px;box-shadow:3px 3px 0 var(--ink);
+    font-size:16px;color:var(--ink);cursor:text;transition:box-shadow .15s}
+  label.search:focus-within{box-shadow:3px 3px 0 var(--accent)}
+  label.search input[type=search]{flex:1;min-width:0;border:0;border-radius:0;outline:0;padding:0;
+    background:transparent;font:inherit;font-size:16px;width:auto;color:var(--ink)}
+  label.search input[type=search]::placeholder{color:var(--muted)}
   select.btn{appearance:none;padding-right:30px;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%231d1b16'/%3E%3C/svg%3E") no-repeat right 12px center}
   .seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden}
   .seg button{font:inherit;font-size:14px;border:0;background:var(--card);padding:6px 12px;cursor:pointer;color:var(--ink)}
@@ -153,7 +157,7 @@
     .wrap{padding:32px 16px 96px}
     header{grid-template-columns:1fr;gap:12px}
     .meta{text-align:left}
-    .search{min-width:100%}
+    label.search{min-width:100%}
     .fields,.fields.look{grid-template-columns:1fr}
     .viewer{padding:0}
     .vbar{border-radius:0;border-left:0;border-right:0}
